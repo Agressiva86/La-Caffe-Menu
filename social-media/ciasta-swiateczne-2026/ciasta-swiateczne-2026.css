@@ -1,0 +1,204 @@
+:root {
+  --areia: #f0efec;
+  --paper: #e9e9e6;
+  --bege: #d7d5ce;
+  --marrom: #8c8673;
+  --carvao: #32302b;
+  --ink: #1f1e1b;
+  --ink-muted: #4a4741;
+  --sage: #a3ad9a;
+  --berry: #a84d45;
+  color-scheme: only light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #c9c7c0;
+  color: var(--carvao);
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+h1, p { margin: 0; }
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 120% 82% at 50% 0%, #f8f7f4 0%, var(--areia) 62%), var(--areia);
+  box-shadow: 0 20px 60px rgba(50, 48, 43, 0.18);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/christmas-bg3@5x.png") center / cover no-repeat;
+}
+
+.canvas::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 22px;
+  width: 92px;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.85;
+  pointer-events: none;
+  background-image: url("../assets/christmas-tree@5x.png");
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 56px auto;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 138px 48px 118px;
+}
+
+.brand {
+  display: block;
+  width: 147px;
+  height: auto;
+  margin: 0 auto 10px;
+  color: var(--carvao);
+}
+
+.intro {
+  margin-top: 52px;
+  margin-bottom: 6px;
+}
+
+.eyebrow {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-family: "The Seasons", serif;
+  font-weight: 400;
+  font-size: 79px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.intro h1 {
+  margin-bottom: 22px;
+}
+
+.menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: start;
+  padding: 35px 0 18px;
+  border-bottom: 1px solid #c8c3b8;
+}
+
+.item:last-child { border-bottom: 0; }
+
+.item__name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.item__meta {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 5px;
+  font-size: 28px;
+  font-weight: 450;
+  line-height: 1.2;
+  color: var(--ink-muted);
+}
+
+.item__price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 37px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.item__price span {
+  margin-left: 0.22em;
+  font-size: 30px;
+  font-weight: 500;
+  color: #4a453c;
+}
+
+.foot {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.foot__cta {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.foot__tel {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media print {
+  html, body { background: var(--areia); padding: 0; }
+  .canvas { box-shadow: none; }
+}
