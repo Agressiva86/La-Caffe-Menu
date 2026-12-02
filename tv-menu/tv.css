@@ -349,3 +349,66 @@ h2 {
   width: 340px;
   margin: 0;
 }
+
+/* Świąteczne tło — assety z social-media/ciasta-swiateczne-2026 */
+.tv-christmas .viewport {
+  background: radial-gradient(ellipse 120% 82% at 50% 0%, #f8f7f4 0%, var(--areia) 62%), var(--areia);
+}
+
+.tv-christmas .board {
+  overflow: hidden;
+  background: radial-gradient(ellipse 120% 82% at 50% 0%, #f8f7f4 0%, var(--areia) 62%), var(--areia);
+}
+
+.tv-christmas .board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.38;
+  pointer-events: none;
+  background-image: url("../social-media/assets/christmas-bg3@5x.png");
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+}
+
+.tv-christmas .board::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 112px;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.85;
+  pointer-events: none;
+  background-image: url("../social-media/assets/christmas-tree@5x.png");
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 68px auto;
+}
+
+.tv-christmas.tv-christmas-trees-left .board::after {
+  left: 38px;
+  right: auto;
+}
+
+.tv-christmas.tv-christmas-trees-right .board::after {
+  right: 38px;
+  left: auto;
+}
+
+.tv-christmas .screen {
+  z-index: 1;
+  background: transparent;
+}
+
+.tv-christmas.tv-christmas-trees-left .screen {
+  padding-left: 192px;
+  padding-right: 56px;
+}
+
+.tv-christmas.tv-christmas-trees-right .screen {
+  padding-right: 192px;
+  padding-left: 56px;
+}
