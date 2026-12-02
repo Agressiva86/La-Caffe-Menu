@@ -1,0 +1,118 @@
+:root {
+  --areia: #f0efec;
+  --paper: #e9e9e6;
+  --bege: #d7d5ce;
+  --marrom: #8c8673;
+  --carvao: #32302b;
+  color-scheme: only light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #c9c7c0;
+  color: var(--carvao);
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+h1, dt, dd { margin: 0; }
+
+.sheet {
+  position: relative;
+  width: 297mm;
+  height: 210mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 16px 48px rgba(50, 48, 43, 0.16);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.blot {
+  position: absolute;
+  width: 168mm;
+  height: auto;
+  right: -38mm;
+  bottom: -14mm;
+  opacity: 0.2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.block {
+  position: relative;
+  z-index: 1;
+  width: 176mm;
+}
+
+h1 {
+  font-family: "The Seasons", serif;
+  font-weight: 400;
+  font-size: 16mm;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 11mm;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10mm;
+  align-items: baseline;
+  padding: 3.6mm 0 3.8mm;
+  border-bottom: 0.25mm solid #d5d0c6;
+}
+
+.row:last-child { border-bottom: 0; }
+
+.day,
+.time {
+  font-size: 7.3mm;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: var(--paper);
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .sheet {
+    box-shadow: none;
+  }
+}
